@@ -31,6 +31,13 @@ on:
 jobs:
   check:
     uses: kestra-io/actions/.github/workflows/plugins.yml@main
+    permissions:
+      contents: write
+      checks: write
+      actions: read
+      pull-requests: write
+      packages: read
+      id-token: write
     with:
       skip-test: ${{ github.event.inputs.skip-test == 'true' }}
       generate-shadowjar: false
